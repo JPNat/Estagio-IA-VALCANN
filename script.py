@@ -26,7 +26,7 @@ print(df['em_promocao'])
 print(df['feriado_nacional'])
 
 
-#Caso os valores pendentes sejam '?'. A função substituirá por NaN
+#De forma hipotética, assumi que os valores pendentes sejam '?'. A função substituirá por NaN
 df.replace('?', np.nan, inplace = True)
 
 
@@ -94,6 +94,7 @@ plot_pacf(df_diario, lags=40)
 
 
 # Criando modelo
+## Assumi que o estudo do gráfico resultaria em p, d e q como 1,0,1 respectivamente
 p, d, q = 1, 0, 1
 model = ARIMA(df_diario, order=(p, d, q))
 model_fit = model.fit()
